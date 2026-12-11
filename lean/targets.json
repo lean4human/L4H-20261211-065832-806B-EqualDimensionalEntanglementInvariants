@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065832-806B-EqualDimensionalEntanglementInvariants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ and $d$ be integers with $n\\ge 2$ and $d\\ge 2$, and write $D=(d,\\ldots,d)$ for the local dimensions of a complex $n$-partite system. Let $C_D$ be the maximally entangled class defined by simultaneous minimization of all the algebraic entanglement invariants. The conjecture asserts that every $v\\in C_D$ satisfies\n$$\nn_{D,i}(v)=0\\quad(1\\le i\\le n),\n\\qquad\nN_D(v)=\\max\\{0,d^n-nd^2+n-1\\}.\n$$\nThe conjecture specifies these invariants even when the full list has more entries. The sole invariant in the bipartite case has minimum zero, in agreement with the formula.",
+          "title": "Entanglement invariants of equal-dimensional maximally entangled states",
+          "value": "It predicts the exact least possible value of the principal kernel dimension for every equal-dimensional complex multipartite system, together with the one-factor nullities of the maximally entangled class."
+        },
+        "zh": {
+          "statement": "设 $n$ 和 $d$ 为整数，且 $n\\ge 2$、$d\\ge 2$。记 $D=(d,\\ldots,d)$ 为一个复数域上的 $n$ 部系统的局部维数。最大纠缠类 $C_D$ 由同时达到全部代数纠缠不变量最小值的态组成。猜想断言，每个 $v\\in C_D$ 都满足\n$$\nn_{D,i}(v)=0\\quad(1\\le i\\le n),\n\\qquad\nN_D(v)=\\max\\{0,d^n-nd^2+n-1\\}.\n$$\n即使完整的不变量列表还有其他项，猜想也只指定上述各项的值。二部系统唯一的不变量的最小值为零，与公式一致。",
+          "title": "等维系统最大纠缠态的代数纠缠不变量",
+          "value": "它给出复数域上任意等维多部系统的主核维数的准确最小值，并确定最大纠缠类的单因子核维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman V. Buniy",
+          "Robert P. Feger",
+          "Thomas W. Kephart"
+        ],
+        "locator": "First arXiv version, page ten, section Three, subsection A, Conjecture Three dot One.",
+        "path": "README.md",
+        "prior_credit": "Buniy, Feger and Kephart posed the conjecture in the 2022 preprint. Their theorem in Appendix A establishes the whole tripartite case via a symmetric tensor. The general-dimensions conjecture in subsection C contains the equal-dimensional principal-invariant formula.",
+        "revision": "445c838075f56f49709defc413de75a73faf5cc5",
+        "sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e"
+      },
+      "state": "preparing",
+      "target_digest": "901a6286019b7df255bc06aaf3a47bf15a333aba270c6adf1a432f1ce4970d45"
+    }
+  }
 }
