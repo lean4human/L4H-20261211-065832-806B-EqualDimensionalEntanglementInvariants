@@ -24,6 +24,30 @@
           "value": "它给出复数域上任意等维多部系统的主核维数的准确最小值，并确定最大纠缠类的单因子核维数。"
         }
       },
+      "review": {
+        "boundary_cases": "For two factors the sole invariant is the square matrix nullity and the identity attains zero. For three factors of dimension two the principal formula likewise gives zero.",
+        "correspondence": {
+          "conclusion": "The single factor nullities have minimum zero. The target asserts a principal lower bound for every tensor and requires a tensor attaining it together with those zeros.",
+          "correspondence": "The individual maximal rank loci of the finite family of invariant matrices meet. Thus the class is nonempty and its principal value is the global minimum, with the diagonal tensor establishing each single factor minimum independently.",
+          "definitions": "The one factor flattening kernels and stacked lifted kernels for the complements of single factors give the two kinds of complex nullities.",
+          "hypotheses": "The common local dimension and the factor count are both at least two. Tensor coordinates are complex in fixed bases of the factors.",
+          "reviewer": "site-review-HDCfxw1zCFupGCdPMFlcPWbHhq0-4JQ8_s47w3d4E8Q",
+          "scope": "The original authors give the equal dimensional conjecture and prove its three factor case in Appendix A. General dimensions, a specified symmetric tensor, typical states and coordinate lengths have separate statements.",
+          "source_statement": "Conjecture Three dot One on page ten asserts the named invariant values for every maximally entangled state of each allowed equal dimensional system."
+        },
+        "dependencies": "The mathematical comparison uses Definition Two dot One, Table One, Section Two subsection C and Appendix A equations A One through A Six. Lean uses Mathlib linear maps, kernels and dimension.",
+        "domains": "The bases are numbered from zero in Lean. Repeating flattened rows as the ignored coordinate varies preserves their kernel.",
+        "evidence": {
+          "audit_sha256": "4a22e26b846128970a9b8b5460bfe63b722ccc3ad1fb5cbbaab1db7cce6da997",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e46905a0fdf3e28350c16447f2b79cc765ad557d9dd35ebf71b24de099d404da"
+        },
+        "nonvacuity": "A maximal rank minor for each invariant is a nonzero polynomial. The finite product of these polynomials is nonzero and has a nonzero evaluation over the complex field.",
+        "preparer": "site-publication-445c838075f56f49709defc413de75a73faf5cc5",
+        "reviewer": "site-review-HDCfxw1zCFupGCdPMFlcPWbHhq0-4JQ8_s47w3d4E8Q",
+        "source_sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e",
+        "target_digest": "901a6286019b7df255bc06aaf3a47bf15a333aba270c6adf1a432f1ce4970d45"
+      },
       "source": {
         "authors": [
           "Roman V. Buniy",
@@ -36,7 +60,7 @@
         "revision": "445c838075f56f49709defc413de75a73faf5cc5",
         "sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "901a6286019b7df255bc06aaf3a47bf15a333aba270c6adf1a432f1ce4970d45"
     }
   }

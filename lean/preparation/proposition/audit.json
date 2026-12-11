@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bounds exclude singleton systems and include two factors as the elementary case with one invariant in Table One.",
+      "clause": "equal-dimensional-domain",
+      "conclusion": "Every member of the maximally entangled class has all invariant values at their respective global minima, which are the values represented by Lean.",
+      "definitions": "Each coordinate tuple chooses a basis index for every factor. A state is a function assigning a complex coefficient to each tuple.",
+      "dependencies": "Page four gives the coordinate expansion and page five defines the class. The finite index sets simply relabel the chosen bases from zero.",
+      "hypotheses": "The dimensions are all equal and the field is complex. The algebraic conjecture imposes no norm condition or symmetry condition.",
+      "nonvacuity": "The finite dimensional complex tensor coordinate space is irreducible, so the finitely many loci defining simultaneous attainment have a common point.",
+      "quantifiers": "The outer binders cover every number of factors and every common local dimension at least two. The numerical tables impose no upper bound.",
+      "scope_and_credit": "Buniy, Feger and Kephart state the equal dimensional conjecture on page ten of the first arXiv version in their own names.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two factors the two contractions are represented by a square matrix and its transpose, so the ranks are equal.",
+      "clause": "one-factor-contraction",
+      "conclusion": "Lean repeats each complementary output row at every possible old value of the replaced coordinate. Row repetition preserves the kernel.",
+      "definitions": "Replacing the selected entry indexes the tensor coefficient, which multiplies the input coordinate at the replacement index before summation.",
+      "dependencies": "Equation One and Appendix A equations A One to A Three give the coordinate and contraction conventions used here.",
+      "hypotheses": "The input and output entries are complex. Coefficients depend linearly on the tensor and the output depends linearly on the input.",
+      "nonvacuity": "Complementary tuples exist for every allowed dimension. The diagonal tensor provides a nonzero coordinate test for each local basis entry.",
+      "quantifiers": "For each tensor and each selected factor, the contraction sums over every local basis index and is tested at every complementary tuple.",
+      "scope_and_credit": "Equation A Three has a mismatched input subscript on the left. The summation index and the expanded right side fix the intended contraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stacked map gives the principal nullity for at least three factors. The special two factor nullity is defined separately.",
+      "clause": "principal-lifted-kernels",
+      "conclusion": "Lean filters on the first index, inserts the second in the argument of the linear projection, and assigns zero to the remaining terms.",
+      "definitions": "Each block contracts over the complement of the selected factor. The kernel of all blocks together is the intersection of the lifted kernels.",
+      "dependencies": "Section Two subsection C defines the single factor complements. Appendix A equations A Four to A Six give the three blocks explicitly.",
+      "hypotheses": "All contractions are complex bilinear. The first index selects the slice of the fixed tensor and the second selects the slice of the kernel variable.",
+      "nonvacuity": "These linear maps and their kernel dimensions are defined for every tensor, including the zero tensor and tensors whose row equations are dependent.",
+      "quantifiers": "For every factor and every ordered local index pair the row sums over all complementary coordinates. Each row is a separate equation.",
+      "scope_and_credit": "The kernel is taken on the tensor coordinate space, matching the principal invariant described by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two factors the power of the local dimension is its square, so the truncated arithmetic expression evaluates to zero for every allowed dimension.",
+      "clause": "two-factor-boundary",
+      "conclusion": "The selected nullity is always at least zero and reaches zero on a full rank square tensor, where both single factor nullities vanish.",
+      "definitions": "The first factor contraction supplies the sole bipartite nullity. The other contraction is its transpose and has equal nullity in the square case.",
+      "dependencies": "Table One identifies the single bipartite invariant. Equality of transpose ranks and the identity matrix justify the coordinate convention.",
+      "hypotheses": "The common local dimension makes the matrix square. The separate branch condition is exactly that the number of factors equals two.",
+      "nonvacuity": "The identity matrix gives a nonzero allowed tensor with both contractions injective and the sole invariant minimized.",
+      "quantifiers": "In the two factor branch the first factor is selected for each tensor and the common dimension may be any integer at least two.",
+      "scope_and_credit": "Page ten discusses the two factor range. The elementary boundary agrees with the conjectural formula and changes none of the higher cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal construction works at the least allowed local dimension and in the bipartite case. Further invariants can have other minimum values.",
+      "clause": "one-factor-minima-and-attainment",
+      "conclusion": "The diagonal tensor shows that each single factor minimum is zero. The principal minimum and these minima are simultaneously attainable.",
+      "definitions": "The single factor nullity is the complex dimension of the flattening kernel. The principal nullity is a separate dimension.",
+      "dependencies": "Section Two subsection A specifies the finite family and Definition Two dot One specifies simultaneous minimization. The minors justify the change in presentation.",
+      "hypotheses": "The full family of invariant matrices is finite for fixed dimensions. Their entries are linear in the tensor coordinates, including after stacking lifted kernels.",
+      "nonvacuity": "Each maximal rank condition contains a nonempty Zariski open set. Finite intersections of such sets in complex affine space are nonempty.",
+      "quantifiers": "For each parameter pair the same tensor must witness zero single factor nullities for every factor and attain the named principal value.",
+      "scope_and_credit": "The frozen existential names the selected invariants. The correspondence argument uses the full family to relate its numerical values to class membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "It specializes to zero for two factors and for three factors of dimension two. The other three factor values are those stated in Theorem A dot One.",
+      "clause": "exact-principal-minimum",
+      "conclusion": "The universal bound together with equality at a witness fixes the exact minimum, hence the value at every member of the maximally entangled class.",
+      "definitions": "The natural number expression first adds the factor count minus one to the tensor dimension and then subtracts the factor count times the square of the local dimension.",
+      "dependencies": "The formula is from Conjecture Three dot One. The attained minimum and the class value coincide by the finite simultaneous minimum argument.",
+      "hypotheses": "The factor count is at least two, so the inner subtraction is ordinary subtraction. The final natural subtraction truncates the result at zero.",
+      "nonvacuity": "The lower bound alone would leave larger minimum values possible. The equality witness alone would leave smaller minima possible. Lean contains both obligations.",
+      "quantifiers": "For each allowed parameter pair the lower bound holds for every tensor and at least one tensor attains equality with all single factor nullities zero.",
+      "scope_and_credit": "Appendix A proves the three factor case. Conjecture Three dot Two asks about a specified tensor and Conjecture Three dot Three includes unequal dimensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e46905a0fdf3e28350c16447f2b79cc765ad557d9dd35ebf71b24de099d404da",
+  "repository": "lean4human/L4H-20261211-065832-806B-EqualDimensionalEntanglementInvariants",
+  "reviewer_operation": "site-review-HDCfxw1zCFupGCdPMFlcPWbHhq0-4JQ8_s47w3d4E8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen documents cover the complex equal dimensional domain and all factor counts in the source range, including the elementary two factor boundary. They identify both contractions and preserve the exact invariant values. The finite family of maximal rank loci has a common point, making the numerical minima equivalent to the values for every maximally entangled state. The diagonal tensor proves the zero single factor minima of the source. The principal assertion includes both its universal lower bound and attainment. The prescribed symmetric tensor, unequal dimension formula and support size questions retain their separate scopes.",
+  "source_digest": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e",
+  "target_id": "proposition"
+}

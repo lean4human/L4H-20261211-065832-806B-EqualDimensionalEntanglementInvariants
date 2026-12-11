@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $d$ be integers with $n\\ge 2$ and $d\\ge 2$, and write $D=(d,\\ldots,d)$ for the local dimensions of a complex $n$-partite system. Let $C_D$ be the maximally entangled class defined by simultaneous minimization of all the algebraic entanglement invariants. The conjecture asserts that every $v\\in C_D$ satisfies",
+      "id": "equal-dimensional-domain",
+      "lean_fragment": "  exact ∀ (n d : ℕ) (hn : 2 ≤ n), 2 ≤ d →\n    let Coordinates := Fin n → Fin d\n    let State := Coordinates → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use complex tensor coordinates in fixed bases. For an index tuple $x=(x_1,\\ldots,x_n)\\in\\{1,\\ldots,d\\}^n$, write $x[i\\leftarrow a]$ for replacement of its $i$th entry by $a$. The invariant $n_{D,i}(v)$ is the dimension of the kernel of the flattening that sends $u\\in\\mathbb C^d$ to the array with entries\n$$\n\\sum_{a=1}^{d} v_{x[i\\leftarrow a]}u_a,\n$$\nindexed by the coordinates of $x$ other than $x_i$. In the multipartite case the principal invariant $N_D(v)$ is the complex dimension of the space of tensors $z$ satisfying",
+      "id": "one-factor-contraction",
+      "lean_fragment": "    let flat (v : State) (i : Fin n) : (Fin d → ℂ) →ₗ[ℂ] State :=\n      LinearMap.pi fun (x : Coordinates) =>\n        Finset.univ.sum fun (a : Fin d) =>\n          v (Function.update x i a) •\n            (LinearMap.proj a : (Fin d → ℂ) →ₗ[ℂ] ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "indexed by the coordinates of $x$ other than $x_i$. In the multipartite case the principal invariant $N_D(v)$ is the complex dimension of the space of tensors $z$ satisfying\n$$\n\\sum_{x:\\,x_i=a} v_x z_{x[i\\leftarrow b]}=0\n\\qquad (1\\le i\\le n,\\ 1\\le a,b\\le d).\n$$",
+      "id": "principal-lifted-kernels",
+      "lean_fragment": "    let joint (v : State) : State →ₗ[ℂ] ((Fin n × Fin d × Fin d) → ℂ) :=\n      LinearMap.pi fun (row : Fin n × Fin d × Fin d) =>\n        Finset.univ.sum fun (x : Coordinates) =>\n          if x row.1 = row.2.1 then\n            v x • (LinearMap.proj (Function.update x row.1 row.2.2) : State →ₗ[ℂ] ℂ)\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These equations impose the lifted kernel condition for every complement of a single factor. The contractions are bilinear in the coordinates. For $n=2$, the principal invariant is the sole bipartite nullity. The two one-factor flattenings then have the same nullity.",
+      "id": "two-factor-boundary",
+      "lean_fragment": "    let principalNullity (v : State) :=\n      if n = 2 then\n        singleNullity v ⟨0, lt_of_lt_of_le (show (0 : ℕ) < 2 by decide) hn⟩\n      else Module.finrank ℂ (LinearMap.ker (joint v))\n    let expected := d ^ n + (n - 1) - n * d ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target expresses the formula as a minimum over all tensors, attained by a tensor whose specified one-factor nullities are all zero. To see the equivalence with the class formulation, each invariant in the full list is a nullity of a matrix of linear forms in the tensor coordinates. To intersect lifted kernels, stack their systems of equations. The minimum of each nullity is attained on a nonempty Zariski-open set, so all minima are attained simultaneously. The diagonal tensor already shows that the least possible one-factor nullities are zero.",
+      "id": "one-factor-minima-and-attainment",
+      "lean_fragment": "    let singleNullity (v : State) (i : Fin n) := Module.finrank ℂ (LinearMap.ker (flat v i))\n    let principalNullity (v : State) :=\n      if n = 2 then\n        singleNullity v ⟨0, lt_of_lt_of_le (show (0 : ℕ) < 2 by decide) hn⟩\n      else Module.finrank ℂ (LinearMap.ker (joint v))\n    let expected := d ^ n + (n - 1) - n * d ^ 2\n    (∀ v : State, expected ≤ principalNullity v) ∧\n      ∃ v : State, (∀ i : Fin n, singleNullity v i = 0) ∧ principalNullity v = expected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn_{D,i}(v)=0\\quad(1\\le i\\le n),\n\\qquad\nN_D(v)=\\max\\{0,d^n-nd^2+n-1\\}.\n$$\nThe conjecture specifies these invariants even when the full list has more entries. The sole invariant in the bipartite case has minimum zero, in agreement with the formula.",
+      "id": "exact-principal-minimum",
+      "lean_fragment": "    let expected := d ^ n + (n - 1) - n * d ^ 2\n    (∀ v : State, expected ≤ principalNullity v) ∧\n      ∃ v : State, (∀ i : Fin n, singleNullity v i = 0) ∧ principalNullity v = expected",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-445c838075f56f49709defc413de75a73faf5cc5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses an exact principal minimum by a universal lower bound and a tensor attaining it with all single factor nullities zero. The paper specifies these invariant values even when the full list has further entries.",
+      "credit": "Roman V. Buniy, Robert P. Feger and Thomas W. Kephart posed Conjecture Three dot One on page ten of the first arXiv version in 2022. The same authors proved the three factor case in Appendix A.",
+      "motivation": "The algebraic entanglement class is defined by simultaneous minimization of its invariants. The conjecture gives the exact least possible principal kernel dimension and states that all single factor kernels vanish in equal dimensional complex systems.",
+      "statement": "Let $n$ and $d$ be integers with $n\\ge 2$ and $d\\ge 2$, and write $D=(d,\\ldots,d)$ for the local dimensions of a complex $n$-partite system. Let $C_D$ be the maximally entangled class defined by simultaneous minimization of all the algebraic entanglement invariants. The conjecture asserts that every $v\\in C_D$ satisfies\n$$\nn_{D,i}(v)=0\\quad(1\\le i\\le n),\n\\qquad\nN_D(v)=\\max\\{0,d^n-nd^2+n-1\\}.\n$$\nThe conjecture specifies these invariants even when the full list has more entries. The sole invariant in the bipartite case has minimum zero, in agreement with the formula.",
+      "title": "Entanglement invariants of equal-dimensional maximally entangled states"
+    },
+    "zh": {
+      "contribution": "形式化目标给出对所有张量成立的主核维数下界，并要求存在达到该下界且各单因子核维数均为零的张量。论文只指定这些不变量的值，较高部数还可有其他不变量。",
+      "credit": "罗曼·V·布尼、罗伯特·P·费格尔和托马斯·W·凯法特在二〇二二年预印本第一版第十页提出猜想三点一。三位原作者在同版附录 A 中证明了三部情形。",
+      "motivation": "论文以所有代数纠缠不变量同时取最小值来定义最大纠缠类。猜想给出复数域上等维系统的主核维数的准确最小值，并断言各单因子核维数均为零。",
+      "statement": "设 $n$ 和 $d$ 为整数，且 $n\\ge 2$、$d\\ge 2$。记 $D=(d,\\ldots,d)$ 为一个复数域上的 $n$ 部系统的局部维数。最大纠缠类 $C_D$ 由同时达到全部代数纠缠不变量最小值的态组成。猜想断言，每个 $v\\in C_D$ 都满足\n$$\nn_{D,i}(v)=0\\quad(1\\le i\\le n),\n\\qquad\nN_D(v)=\\max\\{0,d^n-nd^2+n-1\\}.\n$$\n即使完整的不变量列表还有其他项，猜想也只指定上述各项的值。二部系统唯一的不变量的最小值为零，与公式一致。",
+      "title": "等维系统最大纠缠态的代数纠缠不变量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065832-806B-EqualDimensionalEntanglementInvariants",
+  "review_scope": {
+    "boundary_cases": "For two factors the sole invariant is the square matrix nullity and the identity attains zero. For three factors of dimension two the principal formula likewise gives zero.",
+    "correspondence": {
+      "conclusion": "The single factor nullities have minimum zero. The target asserts a principal lower bound for every tensor and requires a tensor attaining it together with those zeros.",
+      "correspondence": "The individual maximal rank loci of the finite family of invariant matrices meet. Thus the class is nonempty and its principal value is the global minimum, with the diagonal tensor establishing each single factor minimum independently.",
+      "definitions": "The one factor flattening kernels and stacked lifted kernels for the complements of single factors give the two kinds of complex nullities.",
+      "hypotheses": "The common local dimension and the factor count are both at least two. Tensor coordinates are complex in fixed bases of the factors.",
+      "reviewer": "site-review-HDCfxw1zCFupGCdPMFlcPWbHhq0-4JQ8_s47w3d4E8Q",
+      "scope": "The original authors give the equal dimensional conjecture and prove its three factor case in Appendix A. General dimensions, a specified symmetric tensor, typical states and coordinate lengths have separate statements.",
+      "source_statement": "Conjecture Three dot One on page ten asserts the named invariant values for every maximally entangled state of each allowed equal dimensional system."
+    },
+    "dependencies": "The mathematical comparison uses Definition Two dot One, Table One, Section Two subsection C and Appendix A equations A One through A Six. Lean uses Mathlib linear maps, kernels and dimension.",
+    "domains": "The bases are numbered from zero in Lean. Repeating flattened rows as the ignored coordinate varies preserves their kernel.",
+    "nonvacuity": "A maximal rank minor for each invariant is a nonzero polynomial. The finite product of these polynomials is nonzero and has a nonzero evaluation over the complex field.",
+    "preparer": "site-publication-445c838075f56f49709defc413de75a73faf5cc5",
+    "reviewer": "site-review-HDCfxw1zCFupGCdPMFlcPWbHhq0-4JQ8_s47w3d4E8Q",
+    "source_sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e",
+    "target_digest": "901a6286019b7df255bc06aaf3a47bf15a333aba270c6adf1a432f1ce4970d45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman V. Buniy",
+      "Robert P. Feger",
+      "Thomas W. Kephart"
+    ],
+    "locator": "First arXiv version, page ten, section Three, subsection A, Conjecture Three dot One.",
+    "path": "README.md",
+    "prior_credit": "Buniy, Feger and Kephart posed the conjecture in the 2022 preprint. Their theorem in Appendix A establishes the whole tripartite case via a symmetric tensor. The general-dimensions conjecture in subsection C contains the equal-dimensional principal-invariant formula.",
+    "revision": "445c838075f56f49709defc413de75a73faf5cc5",
+    "sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e"
+  },
+  "source_digest": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e",
+  "sources": {
+    "README.md": {
+      "sha256": "1d6d7383229972d0d754bc3f0a636dae30359b4e55717df7e0f777dc8b86432e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n d : ℕ) (hn : 2 ≤ n), 2 ≤ d →\n    let Coordinates := Fin n → Fin d\n    let State := Coordinates → ℂ\n    let flat (v : State) (i : Fin n) : (Fin d → ℂ) →ₗ[ℂ] State :=\n      LinearMap.pi fun (x : Coordinates) =>\n        Finset.univ.sum fun (a : Fin d) =>\n          v (Function.update x i a) •\n            (LinearMap.proj a : (Fin d → ℂ) →ₗ[ℂ] ℂ)\n    let joint (v : State) : State →ₗ[ℂ] ((Fin n × Fin d × Fin d) → ℂ) :=\n      LinearMap.pi fun (row : Fin n × Fin d × Fin d) =>\n        Finset.univ.sum fun (x : Coordinates) =>\n          if x row.1 = row.2.1 then\n            v x • (LinearMap.proj (Function.update x row.1 row.2.2) : State →ₗ[ℂ] ℂ)\n          else 0\n    let singleNullity (v : State) (i : Fin n) := Module.finrank ℂ (LinearMap.ker (flat v i))\n    let principalNullity (v : State) :=\n      if n = 2 then\n        singleNullity v ⟨0, lt_of_lt_of_le (show (0 : ℕ) < 2 by decide) hn⟩\n      else Module.finrank ℂ (LinearMap.ker (joint v))\n    let expected := d ^ n + (n - 1) - n * d ^ 2\n    (∀ v : State, expected ≤ principalNullity v) ∧\n      ∃ v : State, (∀ i : Fin n, singleNullity v i = 0) ∧ principalNullity v = expected\n",
+    "state": "preparing",
+    "target_digest": "901a6286019b7df255bc06aaf3a47bf15a333aba270c6adf1a432f1ce4970d45"
+  },
+  "target_id": "proposition"
+}
